@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GSSoC PR Tracker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- SETUP SCREEN -->
+  <div id="setup-screen" class="screen">
+    <div class="setup-header">
+      <div class="logo-mark">G</div>
+      <h1>GSSoC PR Tracker</h1>
+      <p>Enter your credentials to start tracking</p>
+    </div>
+
+    <div class="setup-form">
+      <div class="field-group">
+        <label for="username-input">GitHub Username</label>
+        <input type="text" id="username-input" placeholder="e.g. SANDHIYAPRIYADHARSHINI" autocomplete="off" />
+      </div>
+
+      <div class="field-group">
+        <label for="token-input">
+          GitHub Personal Access Token
+          <a href="https://github.com/settings/tokens/new?scopes=repo,read:user" target="_blank" class="help-link">Generate →</a>
+        </label>
+        <div class="token-wrapper">
+          <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+          <button class="toggle-btn" id="toggle-token" title="Show/Hide">👁</button>
+        </div>
+        <span class="field-hint">Needs <code>repo</code> and <code>read:user</code> scope only</span>
+      </div>
+
+      <button class="btn-primary" id="save-btn">Start Tracking</button>
+      <p class="privacy-note">🔒 Credentials stored locally in your browser only. Never sent anywhere except GitHub API.</p>
+    </div>
+  </div>
+
+  <!-- MAIN TRACKER SCREEN -->
+  <div id="main-screen" class="screen hidden">
+    <header class="top-bar">
+      <div class="user-pill">
+        <img id="avatar" src="" alt="avatar" />
+        <span id="display-name"></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="refresh-btn" title="Refresh">↻</button>
+        <button class="icon-btn" id="logout-btn" title="Logout">⎋</button>
+      </div>
+    </header>
+
+    <div class="points-banner">
+      <div class="points-value" id="total-points">0</div>
+      <div class="points-label">GSSoC Points Earned</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card stat-open">
+        <div class="stat-num" id="count-open">0</div>
+        <div class="stat-lbl">Open</div>
+      </div>
+      <div class="stat-card stat-merged">
+        <div class="stat-num" id="count-merged">0</div>
+        <div class="stat-lbl">Merged</div>
+      </div>
+      <div class="stat-card stat-closed">
+        <div class="stat-num" id="count-closed">0</div>
+        <div class="stat-lbl">Closed</div>
+      </div>
+      <div class="stat-card stat-total">
+        <div class="stat-num" id="count-total">0</div>
+        <div class="stat-lbl">Total PRs</div>
+      </div>
+    </div>
+
+    <div class="section-title">Recent Pull Requests</div>
+
+    <div id="loading" class="loading-state">
+      <div class="spinner"></div>
+      <span>Fetching your PRs…</span>
+    </div>
+
+    <div id="error-msg" class="error-state hidden"></div>
+
+    <div id="pr-list" class="pr-list"></div>
+
+    <div class="footer-note">
+      Score = 50 (base) + difficulty × quality + type bonus — needs gssoc:approved
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
